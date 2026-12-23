@@ -24,10 +24,11 @@ button.main{background:var(--band);color:#fff}button.text{background:none;color:
 </style></head><body>
 
 <style>
-.band{background:var(--band);color:#fff;padding-top:calc(20px + env(safe-area-inset-top,0px));padding-bottom:44px}
+.band{background:var(--band);color:#fff;padding-top:8px;padding-bottom:44px}
 .big{font-size:clamp(44px,13vw,76px);font-weight:700;line-height:1.05;letter-spacing:-.03em;margin-block:4px 6px;overflow-wrap:anywhere}
-.band{position:relative}.addw{position:absolute;inset:calc(16px + env(safe-area-inset-top,0px)) 0 auto;pointer-events:none}.addw .wrap{display:flex;justify-content:flex-end}#menu{pointer-events:auto;width:52px;height:52px;padding:0;border-radius:50%;display:grid;place-items:center}.addw .wrap{gap:8px}#add{pointer-events:auto;width:52px;height:52px;padding:0;border-radius:50%;font-size:30px;line-height:1}
-#top>h1{min-height:44px;display:flex;align-items:center}#top>.row{padding-inline-end:124px}#top.hm{padding-bottom:6px}#top.hm h1{font-size:34px;font-weight:700;letter-spacing:-.02em;line-height:1.1;padding-inline-end:124px}
+.addw{position:sticky;top:0;z-index:3;background:var(--band);color:#fff;padding-block:calc(10px + env(safe-area-inset-top,0px)) 10px}.addw .wrap{display:flex;align-items:center;gap:8px}.addw button{flex:none;width:48px;height:48px;padding:0;border-radius:50%;display:grid;place-items:center;background:#ffffff24;color:#fff}#ttl{flex:1;font-size:20px;font-weight:700;padding-inline-start:4px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.addw.hm #ttl{font-size:32px;letter-spacing:-.02em;padding:0}
+.addw #add{background:var(--pink);color:#141a33;font-size:30px;line-height:1}
+#top.hm{padding-bottom:0}#costs{scroll-margin-top:90px}
 .tiles{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;padding-top:12px}@media(min-width:820px){.tiles{grid-template-columns:repeat(4,minmax(0,1fr))}}
 .tile{display:flex;flex-direction:column;justify-content:space-between;align-items:flex-start;gap:26px;min-height:clamp(168px,25vh,230px);padding:18px;border-radius:18px;text-align:start;color:#141a33;background:var(--t);font-weight:400}.tile svg{width:46px;height:46px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
 .tile b{display:block;font-size:20px;line-height:1.2}.tile small{display:block;font-size:14px;line-height:1.35;margin-top:3px}.tile em{font-style:normal;font-weight:500;background:#fff;color:#141a33;border-radius:6px;padding:1px 7px}
@@ -45,7 +46,8 @@ button.main{background:var(--band);color:#fff}button.text{background:none;color:
 #note{background:var(--pink);color:#141a33;padding:10px 16px;text-align:center}
 </style>
 <div id="note" role="status" hidden></div>
-<header class="band"><div class="wrap" id="top"><h1>Savings</h1><p class="big">€–</p><p class="sub">Opening your ledger…</p></div><div class="addw"><div class="wrap"><button id="menu" aria-label="Menu"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button><button class="main" id="add" aria-label="Add">+</button></div></div></header>
+<div class="addw"><div class="wrap"><button id="hb" data-tab="home" aria-label="Home"><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11.5 12 4l9 7.5M5.5 9.5V20h13V9.5M10 20v-6h4v6"/></svg></button><b id="ttl">My money</b><button id="menu" aria-label="Menu"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button><button class="main" id="add" aria-label="Add">+</button></div></div>
+<header class="band"><div class="wrap" id="top"><h1>Savings</h1><p class="big">€–</p><p class="sub">Opening your ledger…</p></div></header>
 
 <style>
 .paper{position:relative;padding-top:42px}
@@ -90,7 +92,7 @@ summary{min-height:44px;display:flex;align-items:center;cursor:pointer;color:var
 <style>
 nav{position:fixed;inset:auto 0 0;background:var(--bg);border-top:1px solid var(--rule);padding-block:8px calc(8px + env(safe-area-inset-bottom,0px));z-index:2}
 nav .wrap{display:flex;gap:4px;max-width:620px}
-nav button{flex:1 1 auto;padding-inline:2px;font-size:13px;background:none;color:var(--soft)}nav [aria-current]{color:var(--pen);background:var(--tint)}
+nav button{flex:1 1 0;padding-inline:2px;font-size:14px;background:none;color:var(--soft)}nav [aria-current]{color:var(--pen);background:var(--tint)}
 
 dialog{border:0;padding:0;background:var(--bg);color:var(--ink);width:100%;max-width:520px;margin:auto auto 0;border-radius:18px 18px 0 0;max-height:92dvh;overflow:auto}
 dialog::backdrop{background:#0a0e1fa8}@media(min-width:600px){dialog{margin:auto;border-radius:18px}}
@@ -110,7 +112,7 @@ input,select,textarea{width:100%;min-height:48px;font-size:16px;color:var(--ink)
 #toast{position:fixed;inset:auto 16px calc(84px + env(safe-area-inset-bottom,0px));margin:auto;max-width:420px;background:var(--ink);color:var(--bg);border-radius:12px;padding:6px 8px 6px 16px;display:flex;justify-content:space-between;align-items:center;z-index:3;min-height:52px}
 #toast button{background:none}
 </style>
-<nav aria-label="Sections"><div class="wrap"><button data-tab="home">Home</button><button data-tab="savings">Savings</button><button data-tab="expenses">Expenses</button><button data-tab="plan">Plan</button><button data-tab="overview">Overview</button></div></nav>
+<nav aria-label="Sections"><div class="wrap"><button data-tab="savings">Savings</button><button data-tab="expenses">Expenses</button><button data-tab="plan">Plan</button><button data-tab="overview">Overview</button></div></nav>
 <div id="toast" role="status" hidden><span id="tmsg"></span><button id="undo">Undo</button></div>
 
 <dialog id="dtx" aria-labelledby="txh"><form id="ftx" novalidate>
@@ -279,11 +281,11 @@ const TILES=[['savings','Savings','Cash, online and goals','#b9c8ff','<rect x="4
  ['overview','Overview','Month summary and sync','#dfe5fb','<path d="M6 42h36M12 42V28M24 42V10M36 42V20" />']];
 function vHome(){
   const w=week(),m=today().slice(0,7),ask=plans('inc').some(p=>p.vary&&due(p,m)&&!p.ov?.[m]&&pday(p,m)<=today());
-  $('top').innerHTML=`<h1>My money</h1><p class="sub">${fmt(today(),{weekday:'long',day:'numeric',month:'long'})}</p>`;
+  $('top').innerHTML=`<p class="sub">${fmt(today(),{weekday:'long',day:'numeric',month:'long'})}</p>`;
   $('view').innerHTML=`<div class="tiles">${TILES.map(([t,n,d,c,i])=>`<button class="tile" data-go="${t}" style="--t:${c}"><svg viewBox="0 0 48 48" aria-hidden="true">${i}</svg><span><b>${n}</b><small>${t==='plan'&&ask?'<em>Enter your pay</em>':t==='expenses'&&w?(w.left<0||w.month<0?'<em>Over for this week</em>':'On track this week'):d}</small></span></button>`).join('')}</div>`}
 function vSavings(){
   const gs=goals(),m=today().slice(0,7),net=tot(m,'dep')-tot(m,'wd');
-  $('top').innerHTML=`<div class="row"><h1>Savings</h1><button data-goal="">Add goal</button></div><p class="big">${eur(saved())}</p><p class="sub">${net?(net>0?'+':'−')+'€'+n2(net)+' this month':'Nothing added yet this month'}</p>`+
+  $('top').innerHTML=`<div class="row"><h1>Total saved</h1><button data-goal="">Add goal</button></div><p class="big">${eur(saved())}</p><p class="sub">${net?(net>0?'+':'−')+'€'+n2(net)+' this month':'Nothing added yet this month'}</p>`+
    (gs.length?`<div class="goals">${gs.map(g=>{const s=saved(g.id),p=Math.max(0,Math.min(100,Math.floor(s/g.target*100)));
     return`<button class="goal" data-goal="${esc(g.id)}" aria-label="Edit goal ${esc(g.name)}"><span class="row"><b>${esc(g.name)}</b><span>${p}%</span></span><span class="track"><i style="width:${p}%"></i></span><small>${eur(s)} of ${eur(g.target)}. ${goalLine(g)}</small></button>`}).join('')}</div>`:'');
   if(flt!=='all'&&flt!==''&&!gs.some(g=>g.id===flt))flt='all';
@@ -308,7 +310,7 @@ function byMonth(xs){const g={};for(const x of xs)g[x.d.slice(0,7)]=(g[x.d.slice
   return l.length?`<h2>Month by month</h2><div class="catl">${l.map(([m,c])=>`<button class="cat" data-mm="${m}"><span class="row"><span>${mname(m)}</span><b>${eur(c)}</b></span><span class="cb"><i style="width:${c/mx*100}%"></i></span></button>`).join('')}</div>`:''}
 function vExpenses(){
   const y=per==='y',pre=y?month.slice(0,4):month,fl=flow(month),auto=!y&&!cfg().budget&&all('plan').length>0,b=y?0:cfg().budget||(auto?Math.max(0,fl.free-fl.sav):0),xs=txs().filter(x=>x.k==='exp'&&x.d.startsWith(pre)).reverse(),s=xs.reduce((a,x)=>a+x.c,0);
-  $('top').innerHTML=`<h1>Expenses</h1><p class="big">${eur(s)}</p><p class="sub">${b?(s<=b?eur(b-s)+' left of '+eur(b):eur(s-b)+' over your '+eur(b)+(auto?' for expenses':' budget')):auto?'Fixed debits and savings use up all your income this month':y?'Spent in '+pre:'Spent in '+fmt(month+'-01',{month:'long',year:'numeric'})}</p>${b?`<span class="track"><i style="width:${Math.min(100,s/b*100)}%"></i></span>`:''}`;
+  $('top').innerHTML=`<h1>Spent</h1><p class="big">${eur(s)}</p><p class="sub">${b?(s<=b?eur(b-s)+' left of '+eur(b):eur(s-b)+' over your '+eur(b)+(auto?' for expenses':' budget')):auto?'Fixed debits and savings use up all your income this month':y?'Spent in '+pre:'Spent in '+fmt(month+'-01',{month:'long',year:'numeric'})}</p>${b?`<span class="track"><i style="width:${Math.min(100,s/b*100)}%"></i></span>`:''}`;
   // Every category is listed, also at zero; older categories still in use come last
   const t=tree(),name=x=>x.cat||'Misc';for(const x of xs){let c=t.find(c=>c.n===name(x));if(!c)t.push(c={n:name(x),subs:[]});if(x.s&&!c.subs.includes(x.s))c.subs.push(x.s)}
   const sum=(c,u)=>xs.filter(x=>name(x)===c&&(u===undefined||(x.s||'')===u)).reduce((a,x)=>a+x.c,0);
@@ -347,7 +349,7 @@ function vOverview(){
 
 function render(){
   document.querySelectorAll('nav [data-tab]').forEach(b=>b.dataset.tab===tab?b.setAttribute('aria-current','page'):b.removeAttribute('aria-current'));
-  document.querySelector('nav').hidden=tab==='home';$('add').disabled=!col;$('add').style.opacity=col?1:.4;
+  const hm=tab==='home';document.querySelector('nav').hidden=$('hb').hidden=hm;document.querySelector('.addw').classList.toggle('hm',hm);$('ttl').textContent=hm?'My money':TILES.find(t=>t[0]===tab)[1];$('add').disabled=!col;$('add').style.opacity=col?1:.4;
   if(!loaded)return;
   $('top').classList.toggle('hm',tab==='home');
   ({home:vHome,savings:vSavings,expenses:vExpenses,plan:vPlan,overview:vOverview})[tab]()}

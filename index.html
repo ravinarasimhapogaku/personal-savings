@@ -26,6 +26,12 @@ button.main{background:var(--band);color:#fff}button.text{background:none;color:
 <style>
 .band{background:var(--band);color:#fff;padding-top:calc(20px + env(safe-area-inset-top,0px));padding-bottom:44px}
 .big{font-size:clamp(44px,13vw,76px);font-weight:700;line-height:1.05;letter-spacing:-.03em;margin-block:4px 6px;overflow-wrap:anywhere}
+.band{position:relative}.addw{position:absolute;inset:calc(16px + env(safe-area-inset-top,0px)) 0 auto;pointer-events:none}.addw .wrap{display:flex;justify-content:flex-end}#add{pointer-events:auto;width:52px;height:52px;padding:0;border-radius:50%;font-size:30px;line-height:1}
+#top>h1{min-height:44px;display:flex;align-items:center}#top>.row{padding-inline-end:66px}#top.hm{padding-bottom:6px}#top.hm h1{font-size:34px;font-weight:700;letter-spacing:-.02em;line-height:1.1;padding-inline-end:66px}
+.tiles{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;padding-top:12px}@media(min-width:820px){.tiles{grid-template-columns:repeat(4,minmax(0,1fr))}}
+.tile{display:flex;flex-direction:column;justify-content:space-between;align-items:flex-start;gap:26px;min-height:clamp(168px,25vh,230px);padding:18px;border-radius:18px;text-align:start;color:#141a33;background:var(--t);font-weight:400}.tile svg{width:46px;height:46px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.tile b{display:block;font-size:20px;line-height:1.2}.tile small{display:block;font-size:14px;line-height:1.35;margin-top:3px}.tile em{font-style:normal;font-weight:500;background:#fff;color:#141a33;border-radius:6px;padding:1px 7px}
+.pick{display:grid;gap:10px;padding:18px 18px calc(22px + env(safe-area-inset-bottom,0px))}.pick>button{text-align:start;padding:12px 16px}.pick small{display:block;font-weight:400;font-size:14px;color:var(--soft)}
 .band .sub{color:#d9e0ff}
 .band button{background:#ffffff24;color:#fff}
 .band .main{background:var(--pink);color:#141a33}
@@ -37,7 +43,7 @@ button.main{background:var(--band);color:#fff}button.text{background:none;color:
 #note{background:var(--pink);color:#141a33;padding:10px 16px;text-align:center}
 </style>
 <div id="note" role="status" hidden></div>
-<header class="band"><div class="wrap" id="top"><h1>Savings</h1><p class="big">€–</p><p class="sub">Opening your ledger…</p></div></header>
+<header class="band"><div class="wrap" id="top"><h1>Savings</h1><p class="big">€–</p><p class="sub">Opening your ledger…</p></div><div class="addw"><div class="wrap"><button class="main" id="add" aria-label="Add">+</button></div></div></header>
 
 <style>
 .paper{position:relative;padding-top:42px}
@@ -82,8 +88,8 @@ summary{min-height:44px;display:flex;align-items:center;cursor:pointer;color:var
 <style>
 nav{position:fixed;inset:auto 0 0;background:var(--bg);border-top:1px solid var(--rule);padding-block:8px calc(8px + env(safe-area-inset-bottom,0px));z-index:2}
 nav .wrap{display:flex;gap:4px;max-width:620px}
-nav button{flex:1 1 auto;padding-inline:4px;font-size:14px;background:none;color:var(--soft)}nav [aria-current]{color:var(--pen);background:var(--tint)}
-nav .main{color:#fff;background:var(--band);flex:0 0 52px;font-size:24px;line-height:1}
+nav button{flex:1 1 auto;padding-inline:2px;font-size:13px;background:none;color:var(--soft)}nav [aria-current]{color:var(--pen);background:var(--tint)}
+
 dialog{border:0;padding:0;background:var(--bg);color:var(--ink);width:100%;max-width:520px;margin:auto auto 0;border-radius:18px 18px 0 0;max-height:92dvh;overflow:auto}
 dialog::backdrop{background:#0a0e1fa8}@media(min-width:600px){dialog{margin:auto;border-radius:18px}}
 form{display:grid;gap:14px;padding:18px 18px calc(20px + env(safe-area-inset-bottom,0px))}
@@ -102,7 +108,7 @@ input,select,textarea{width:100%;min-height:48px;font-size:16px;color:var(--ink)
 #toast{position:fixed;inset:auto 16px calc(84px + env(safe-area-inset-bottom,0px));margin:auto;max-width:420px;background:var(--ink);color:var(--bg);border-radius:12px;padding:6px 8px 6px 16px;display:flex;justify-content:space-between;align-items:center;z-index:3;min-height:52px}
 #toast button{background:none}
 </style>
-<nav aria-label="Sections"><div class="wrap"><button data-tab="savings">Savings</button><button data-tab="expenses">Expenses</button><button data-tab="plan">Plan</button><button data-tab="overview">Overview</button><button class="main" id="add" aria-label="Add entry">+</button></div></nav>
+<nav aria-label="Sections"><div class="wrap"><button data-tab="home">Home</button><button data-tab="savings">Savings</button><button data-tab="expenses">Expenses</button><button data-tab="plan">Plan</button><button data-tab="overview">Overview</button></div></nav>
 <div id="toast" role="status" hidden><span id="tmsg"></span><button id="undo">Undo</button></div>
 
 <dialog id="dtx" aria-labelledby="txh"><form id="ftx" novalidate>
@@ -118,6 +124,9 @@ input,select,textarea{width:100%;min-height:48px;font-size:16px;color:var(--ink)
 <label class="chk" id="lopen"><input type="checkbox" id="open"> I already had this money before this month</label>
 <p class="err" id="etx" role="alert"></p>
 <button class="main" id="stx">Save entry</button><button type="button" class="text neg" id="deltx">Delete entry</button></form></dialog>
+
+<dialog id="dk" aria-labelledby="kh"><div class="pick"><div class="row"><h2 id="kh">What do you want to add?</h2><button type="button" class="text" data-close>Cancel</button></div>
+<button data-new="exp">Expense<small>Something you paid for</small></button><button data-new="dep">Save money<small>Put cash or online money aside</small></button><button data-new="wd">Take out<small>Use some of your savings</small></button><button data-new="inc">Extra income<small>One time only. Your regular pay goes in Plan.</small></button></div></dialog>
 
 <dialog id="dc" aria-labelledby="ch"><form id="fc" novalidate>
 <div class="row"><h2 id="ch">Count my cash</h2><button type="button" class="text" data-close>Cancel</button></div>
@@ -175,12 +184,12 @@ const $=i=>document.getElementById(i),esc=s=>String(s??'').replace(/[&<>"']/g,c=
 const nf=new Intl.NumberFormat('en-IE',{minimumFractionDigits:2,maximumFractionDigits:2}),n2=c=>nf.format(Math.abs(c)/100),eur=c=>(c<0?'−€':'€')+n2(c);
 const pad=n=>String(n).padStart(2,'0'),iso=d=>d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate()),today=()=>iso(new Date());
 const D=s=>{const[y,m,d]=s.split('-').map(Number);return new Date(y,m-1,d||1)},fmt=(s,o)=>D(s).toLocaleDateString('en-GB',o);
-const OLD='Groceries,Rent,Transport,Eating out,Subscriptions,Other',DEF=['Travel: Tram, Train, Bus','Food','Entertainment','Groceries','Essentials','Misc'],TABS=['savings','expenses','plan','overview'];
+const OLD='Groceries,Rent,Transport,Eating out,Subscriptions,Other',DEF=['Travel: Tram, Train, Bus','Food','Entertainment','Groceries','Essentials','Misc'],TABS=['home','savings','expenses','plan','overview'];
 const KIND={dep:'Saved',wd:'Taken out',exp:'Expense',inc:'Income',swap:'Notes swapped'};
 const NOTES=[[20000,'#e3c64a'],[10000,'#7fbf7a'],[5000,'#f0a25a'],[2000,'#7fa8e0'],[1000,'#e58a80'],[500,'#b9bfc6']],COINS=[[200,'#e8c65a','#c9ced6'],[100,'#c9ced6','#e8c65a'],[50,'#e8c65a','#d6b040'],[20,'#e8c65a','#d6b040'],[10,'#e8c65a','#d6b040'],[5,'#d08a5c','#b87246'],[2,'#d08a5c','#b87246'],[1,'#d08a5c','#b87246']],DENS=[...NOTES,...COINS].map(x=>x[0]);
 const dname=v=>v>=100?'€'+v/100:v+'c',pic=v=>{const n=NOTES.find(x=>x[0]===v),c=COINS.find(x=>x[0]===v);return n?`<span class="money" style="--c:${n[1]}">${dname(v)}</span>`:`<span class="money coin" style="--c:${c[1]};--r:${c[2]}">${dname(v)}</span>`};
 const KEY='savings-ledger';
-let col=null,dl=null,loaded=false,fresh=false,docs=new Map,tab='savings',flt='all',month=today().slice(0,7),shown=100,ed=null,dateTouched=false,undoDoc=null,tt,pm=month,per='m',cf='',af='all',dn={},avail=null;
+let col=null,dl=null,loaded=false,fresh=false,docs=new Map,tab='home',flt='all',month=today().slice(0,7),shown=100,ed=null,dateTouched=false,undoDoc=null,tt,pm=month,per='m',cf='',af='all',dn={},avail=null;
 
 // "12,50", "12.50", "1.250,00" and "1,250.00" all work; returns cents or null
 function cents(s){
@@ -214,6 +223,7 @@ function problem(id,x){const a=txs(),b=state(a),n=state([...a.filter(t=>t.id!==i
   return''}
 const tot=(m,k)=>txs().filter(x=>x.k===k&&x.d.startsWith(m)&&!x.o).reduce((s,x)=>s+x.c,0);
 
+const neg=c=>c?'−'+eur(c):eur(0);
 const mdiff=(a,b)=>(b.slice(0,4)-a.slice(0,4))*12+(b.slice(5)-a.slice(5)),madd=(m,n)=>{const x=D(m+'-01');x.setMonth(x.getMonth()+n);return iso(x).slice(0,7)};
 const mname=(m,o='long')=>fmt(m+'-01',{month:o,year:'numeric'});
 const plans=k=>all('plan').filter(p=>p.k===k).sort((a,b)=>a.day-b.day||(a.at||0)-(b.at||0));
@@ -233,6 +243,14 @@ function goalLine(g){const s=saved(g.id),left=g.target-s,now=today();
 const monthNav=y=>{const now=today().slice(0,7),end=y?month.slice(0,4)>=now.slice(0,4):month>=now,w=y?'year':'month';
   return`<div class="row"><button data-m="${y?-12:-1}" aria-label="Previous ${w}">‹</button><b>${y?month.slice(0,4):fmt(month+'-01',{month:'long',year:'numeric'})}</b><button data-m="${y?12:1}" aria-label="Next ${w}"${end?' disabled style="opacity:.35"':''}>›</button></div>`};
 
+const TILES=[['savings','Savings','Cash, online and goals','#b9c8ff','<rect x="4" y="12" width="32" height="18" rx="2"/><circle cx="20" cy="21" r="4"/><path d="M10 36h32V18"/>'],
+ ['expenses','Expenses','What you spend','#ff9aad','<path d="M10 5h28v38l-5-3-5 3-4-3-5 3-4-3-5 3zM17 15h14M17 23h14M17 31h8"/>'],
+ ['plan','Plan','Income and fixed debits','#cfc6f5','<rect x="6" y="9" width="36" height="33" rx="3"/><path d="M6 18h36M15 5v8M33 5v8M15 30l6 6 12-12"/>'],
+ ['overview','Overview','Month summary and sync','#dfe5fb','<path d="M6 42h36M12 42V28M24 42V10M36 42V20" />']];
+function vHome(){
+  const m=today().slice(0,7),ask=plans('inc').some(p=>p.vary&&due(p,m)&&!p.ov?.[m]&&pday(p,m)<=today());
+  $('top').innerHTML=`<h1>My money</h1><p class="sub">${fmt(today(),{weekday:'long',day:'numeric',month:'long'})}</p>`;
+  $('view').innerHTML=`<div class="tiles">${TILES.map(([t,n,d,c,i])=>`<button class="tile" data-go="${t}" style="--t:${c}"><svg viewBox="0 0 48 48" aria-hidden="true">${i}</svg><span><b>${n}</b><small>${t==='plan'&&ask?'<em>Enter your pay</em>':d}</small></span></button>`).join('')}</div>`}
 function vSavings(){
   const gs=goals(),m=today().slice(0,7),net=tot(m,'dep')-tot(m,'wd');
   $('top').innerHTML=`<div class="row"><h1>Savings</h1><button data-goal="">Add goal</button></div><p class="big">${eur(saved())}</p><p class="sub">${net?(net>0?'+':'−')+'€'+n2(net)+' this month':'Nothing added yet this month'}</p>`+
@@ -280,7 +298,7 @@ function vPlan(){
     return`<button class="item${o?.skip?' off':''}" data-plan="${esc(p.id)}"><span>${esc(p.name)}<small>${st}</small></span><b>${i?'':'−'}${eur(amount(p,pm))}</b></button>`};
   const sec=(k,h,sum,names)=>{const l=plans(k).filter(p=>due(p,pm)),have=all('plan').map(p=>p.name.toLowerCase()),q=names.filter(n=>!have.includes(n.toLowerCase()));
     return`<section class="pl"><div class="row"><h2>${h}</h2><button class="text" data-np="${k}">Add</button></div>${l.map(line).join('')}${k==='inc'&&other?`<div class="item"><span>Other income<small>Added as single entries</small></span><b>${eur(other)}</b></div>`:''}${l.length?`<div class="row" style="padding-top:12px"><b>Total</b><b>${eur(sum)}</b></div>`:`<p class="soft">Nothing here yet for ${mname(pm)}.</p>`}${q.length?`<div class="quick">${q.map(n=>`<button data-np="${k}" data-nm="${esc(n)}">+ ${esc(n)}</button>`).join('')}</div>`:''}</section>`};
-  $('view').innerHTML=`<div class="row"><button data-m="-1" aria-label="Previous month">‹</button><b>${mname(pm)}</b><button data-m="1" aria-label="Next month">›</button></div><div class="flow"><p><span>Income</span><b>${eur(f.inc)}</b></p><p><span>Fixed debits</span><b>−${eur(f.fix)}</b></p><p class="eq"><span>Left for expenses</span><b>${eur(f.free)}</b></p><p><span>Spent so far</span><b>−${eur(f.exp)}</b></p><p><span>${f.sav<0?'Taken from savings':'Moved to savings'}</span><b>${f.sav<0?'+':'−'}${eur(Math.abs(f.sav))}</b></p><p class="eq"><span>Still available</span><b>${eur(f.left)}</b></p></div><div class="two">`+
+  $('view').innerHTML=`<div class="row"><button data-m="-1" aria-label="Previous month">‹</button><b>${mname(pm)}</b><button data-m="1" aria-label="Next month">›</button></div><div class="flow"><p><span>Income</span><b>${eur(f.inc)}</b></p><p><span>Fixed debits</span><b>${neg(f.fix)}</b></p><p class="eq"><span>Left for expenses</span><b>${eur(f.free)}</b></p><p><span>Spent so far</span><b>${neg(f.exp)}</b></p><p><span>${f.sav<0?'Taken from savings':'Moved to savings'}</span><b>${f.sav<0?'+'+eur(-f.sav):neg(f.sav)}</b></p><p class="eq"><span>Still available</span><b>${eur(f.left)}</b></p></div><div class="two">`+
     sec('inc','Income',f.inc,['Salary','Housing allowance','Care allowance'])+sec('deb','Fixed debits',f.fix,['Rent','Health insurance','Phone','Internet','Gym'])+'</div>'}
 
 function vOverview(){
@@ -293,10 +311,11 @@ function vOverview(){
 
 function render(){
   document.querySelectorAll('nav [data-tab]').forEach(b=>b.dataset.tab===tab?b.setAttribute('aria-current','page'):b.removeAttribute('aria-current'));
-  $('add').disabled=!col;$('add').style.opacity=col?1:.4;
+  document.querySelector('nav').hidden=tab==='home';$('add').disabled=!col;$('add').style.opacity=col?1:.4;
   if(!loaded)return;
-  ({savings:vSavings,expenses:vExpenses,plan:vPlan,overview:vOverview})[tab]()}
-function go(t){tab=TABS.includes(t)?t:'savings';render();scrollTo(0,0)}
+  $('top').classList.toggle('hm',tab==='home');
+  ({home:vHome,savings:vSavings,expenses:vExpenses,plan:vPlan,overview:vOverview})[tab]()}
+function go(t){tab=TABS.includes(t)?t:'home';render();scrollTo(0,0)}
 function banner(m){$('note').hidden=!m;$('note').textContent=m||''}
 function toast(m,u){undoDoc=u||null;$('tmsg').textContent=m;$('undo').hidden=!u;$('toast').hidden=false;clearTimeout(tt);tt=setTimeout(()=>$('toast').hidden=true,u?8000:3500)}
 const why=e=>e?.code==='quota_exceeded'?'Storage is full. Save a backup, then delete old entries.':e?.message==='slow'?'No answer yet. Check your connection and press save again; it will not be added twice.':'That could not be saved. Close the app, open it again and retry.';
@@ -374,6 +393,7 @@ $('pskip').onchange=pf;document.querySelectorAll('[name=pk]').forEach(e=>e.oncha
 $('fp').onsubmit=async e=>{e.preventDefault();const bad=m=>$('ep').textContent=m,old=ed.old,k=pk(),name=$('pname').value.trim(),c=cents($('pamt').value),day=Number($('pday').value),from=$('pfrom').value,to=$('pto').value,skip=$('pskip').checked,one=pick('ps')==='one';
   if(!name)return bad('Give it a name.');if(c===null||(!c&&!(old&&one)))if(!skip)return bad('Enter an amount, such as 450 or 12,50.');
   if(!Number.isInteger(day)||day<1||day>31)return bad('Enter a day from 1 to 31.');if(to&&to<from)return bad('The last month is before the first month.');
+  if(!old&&!ed.sure){const q=plans(k).find(p=>p.name.toLowerCase()===name.toLowerCase()||rate(p,from)===c&&due(p,from));if(q){ed.sure=true;return bad('You already have "'+q.name+'" at '+eur(rate(q,from))+', and it repeats by itself. If this is really a second one, press Save again.')}}
   const x={t:'plan',k,name,day,every:+$('pev').value,from,to,vary:k==='inc'&&$('pvary').checked,rates:{...(old?.rates||{[from]:c})},ov:{...old?.ov},at:old?.at||Date.now()};
   if(old){if(skip)x.ov[pm]={skip:true};else{const was=old.ov?.[pm],now=was?.c??rate(old,pm);
     if(one){if(c!==rate(old,pm)||x.vary)x.ov[pm]={c};else delete x.ov[pm]}
@@ -408,9 +428,9 @@ $('file').onchange=async e=>{const f=e.target.files[0];e.target.value='';if(!f||
 
 document.addEventListener('click',e=>{const b=e.target.closest('button,tr[data-e]');if(!b)return;const d=b.dataset;
   if('close'in d)b.closest('dialog').close();else if(d.tab){if(location.hash==='#'+d.tab)go(d.tab);else location.hash=d.tab}
-  else if(b.id==='add')tab==='plan'?openPlan(null,'deb'):openTx();else if(d.np)openPlan(null,d.np,d.nm);else if(d.plan)openPlan(d.plan);else if(b.closest('[data-e]'))openTx(b.closest('[data-e]').dataset.e);
+  else if(d.go)location.hash=d.go;else if(b.id==='add')tab==='home'?$('dk').showModal():tab==='plan'?openPlan(null,'deb'):openTx();else if(d.np)openPlan(null,d.np,d.nm);else if(d.plan)openPlan(d.plan);else if(b.closest('[data-e]'))openTx(b.closest('[data-e]').dataset.e);
   else if(d.d){const n=(dn[d.d]||0)+ +d.by;dn[d.d]=Math.max(0,n);count()}else if(d.a){af=d.a;shown=100;render()}else if('count'in d)openCount();
-  else if('goal'in d)openGoal(d.goal);else if('new'in d)openTx(null,d.new);else if('f'in d){flt=d.f;shown=100;render()}
+  else if('goal'in d)openGoal(d.goal);else if('new'in d){if($('dk').open)$('dk').close();openTx(null,d.new)}else if('f'in d){flt=d.f;shown=100;render()}
   else if('more'in d){shown+=100;render()}else if(d.m&&tab==='plan'){pm=madd(pm,+d.m);render()}else if(d.m){const x=D(month+'-01');x.setMonth(x.getMonth()+ +d.m);month=iso(x).slice(0,7);if(month>today().slice(0,7))month=today().slice(0,7);render()}
   else if(d.mm){month=d.mm;per='m';render();scrollTo(0,0)}else if('sync'in d)openSync();else if('snow'in d)sync(true);else if(d.p){per=d.p;render()}else if('c'in d){cf=cf===d.c?'':d.c;render()}
   else if('set'in d)openSet();else if('csv'in d)give('savings-ledger-'+today()+'.csv',csv());else if('bak'in d)backup();
@@ -479,7 +499,7 @@ const store={read(){const r=localStorage.getItem(KEY);if(!r)return new Map;try{r
   change(id,d){const m=this.read(),mt=meta();if(d)m.set(id,d);else m.delete(id);mt[id]=d?{u:Date.now()}:{u:Date.now(),del:true};this.put(m,mt);later()}};
 const newId=()=>Date.now().toString(36)+'-'+Math.random().toString(36).slice(2,10);
 function start(){
-  tab=TABS.includes(location.hash.slice(1))?location.hash.slice(1):'savings';dl=true;
+  tab=TABS.includes(location.hash.slice(1))?location.hash.slice(1):'home';dl=true;
   try{localStorage.setItem(KEY+'-test','1');localStorage.removeItem(KEY+'-test');docs=store.read()}
   catch(e){banner('This browser is blocking storage, so nothing can be saved. Turn off private browsing and open the app again.');render();return}
   col={doc:(id=newId())=>({id,set:async d=>store.change(id,d),delete:async()=>store.change(id,null)})};
